@@ -101,5 +101,3 @@ O arquivo de testes está em **`docs/postman/colecao.postman_collection.json`**.
 3. Teste as pastas nesta ordem: **Turmas → Responsáveis → Alunos → Frequências → Justificativas**. A coleção também guarda os IDs criados.
 4. Teste as consultas e atualizações de cada CRUD. As exclusões ficam na pasta **09 — Exclusões**, na ordem: Justificativa → Frequência → Aluno → Responsável → Turma.
 5. Por último, teste a **recuperação de senha**. Solicite o token em `POST /api/auth/forgot-password`. Nesta versão de desenvolvimento, ele aparece no **terminal onde a API está rodando**. Copie o token para a variável `resetToken` da coleção e execute `POST /api/auth/reset-password`. Depois faça login com a nova senha.
-
-Use apenas dados fictícios nos testes. O arquivo `.env` e a pasta `node_modules` não devem ser enviados ao GitHub; as migrations e o JSON do Postman devem estar no repositório.
