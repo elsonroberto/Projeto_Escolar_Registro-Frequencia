@@ -1,0 +1,99 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum PerfilUsuario {
+  PROFESSOR
+  SECRETARIA
+  DIRECAO
+  GESTAO
+  SUPERVISAO
+  ORIENTACAO
+}
+
+enum StatusFrequencia {
+  PRESENTE
+  FALTA
+}
+
+model Usuario {
+  id               Int           @id @default(autoincrement())
+  nome             String
+  email            String        @unique
+  senhaHash        String
+  perfil           PerfilUsuario @default(PROFESSOR)
+  resetTokenHash   String?       @unique
+  resetTokenExpira DateTime?
+
+  frequencias      Frequencia[]
+  justificativas   Justificativa[]
+}
+
+model Turma {
+  id        Int    @id @default(autoincrement())
+  nome      String
+  turno     String
+  anoLetivo Int
+
+  alunos    Aluno[]
+
+  @@unique([nome, turno, anoLetivo])
+}
+
+model Responsavel {
+  id            Int    @id @default(autoincrement())
+  nome          String
+  telefone      String
+  parentesco    String?
+
+  alunos        Aluno[]
+  justificativas Justificativa[]
+}
+
+model Aluno {
+  id            Int     @id @default(autoincrement())
+  nome          String
+  matricula     String  @unique
+  ativo         Boolean @default(true)
+  turmaId       Int
+  responsavelId Int
+
+  turma         Turma       @relation(fields: [turmaId], references: [id], onDelete: Restrict)
+  responsavel   Responsavel @relation(fields: [responsavelId], references: [id], onDelete: Restrict)
+  frequencias   Frequencia[]
+}
+
+model Frequencia {
+  id            Int              @id @default(autoincrement())
+  data          DateTime
+  status        StatusFrequencia
+  disciplina    String
+  alunoId       Int
+  usuarioId     Int
+
+  aluno         Aluno         @relation(fields: [alunoId], references: [id], onDelete: Restrict)
+  usuario       Usuario       @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+  justificativa Justificativa?
+
+  // Na API, normalize a data (mesmo horario para o dia).
+  @@unique([alunoId, disciplina, data])
+}
+
+model Justificativa {
+  id            Int      @id @default(autoincrement())
+  motivo        String
+  anexoUrl      String?
+  criadaEm      DateTime @default(now())
+  frequenciaId  Int      @unique
+  responsavelId Int
+  usuarioId     Int
+
+  frequencia    Frequencia  @relation(fields: [frequenciaId], references: [id], onDelete: Restrict)
+  responsavel   Responsavel @relation(fields: [responsavelId], references: [id], onDelete: Restrict)
+  usuario       Usuario     @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+}
