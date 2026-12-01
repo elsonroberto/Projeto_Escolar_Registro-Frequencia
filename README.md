@@ -25,10 +25,10 @@ Este projeto foi feito para a disciplina de **Programação para Web II**. Criam
 
 ## 3. Como instalar e executar
 
-No terminal, clone o repositório (substituindo `URL_DO_REPOSITORIO` pelo link do GitHub):
+No terminal, clone o repositório :
 
 ```powershell
-git clone URL_DO_REPOSITORIO Frequencia_Escolar
+git clone https://github.com/elsonroberto/Projeto_Escolar_Registro-Frequencia Frequencia_Escolar
 cd Frequencia_Escolar
 npm install
 Copy-Item .env.example .env
